@@ -11,17 +11,20 @@ RSpec.describe HexletCode do
 
   describe 'basic form generation' do
     it 'empty form' do
-      expect(HexletCode.form_for(user)).to eq '<form action="#" method="post"></form>'
+      expected = read_fixture('empty_form.html')
+      expect(HexletCode.form_for(user)).to eq expected
     end
 
     it 'form with class' do
       result = HexletCode.form_for user, class: 'hexlet-form'
-      expect(result).to eq '<form action="#" method="post" class="hexlet-form"></form>'
+      expected = read_fixture('form_with_class.html')
+      expect(result).to eq expected
     end
 
     it 'form with url and class' do
       result = HexletCode.form_for user, url: '/profile', class: 'hexlet-form'
-      expect(result).to eq '<form action="/profile" method="post" class="hexlet-form"></form>'
+      expected = read_fixture('form_with_url_and_class.html')
+      expect(result).to eq expected
     end
   end
 
@@ -31,9 +34,7 @@ RSpec.describe HexletCode do
         f.input :name
         f.input :job, as: :text
       end
-      expected = '<form action="#" method="post"><label for="name">Name</label>' \
-                 '<input name="name" type="text" value="rob">' \
-                 '<label for="job">Job</label><textarea name="job" cols="20" rows="40">hexlet</textarea></form>'
+      expected = read_fixture('name_and_job_inputs.html')
       expect(result).to eq expected
     end
 
@@ -41,8 +42,7 @@ RSpec.describe HexletCode do
       result = HexletCode.form_for user, url: '#' do |f|
         f.input :name, class: 'user-input'
       end
-      expected = '<form action="#" method="post"><label for="name">Name</label>' \
-                 '<input name="name" type="text" value="rob" class="user-input"></form>'
+      expected = read_fixture('input_with_custom_attributes.html')
       expect(result).to eq expected
     end
   end
@@ -52,8 +52,7 @@ RSpec.describe HexletCode do
       result = HexletCode.form_for user do |f|
         f.input :job, as: :text, rows: 50, cols: 50
       end
-      expected = '<form action="#" method="post"><label for="job">Job</label>' \
-                 '<textarea name="job" cols="50" rows="50">hexlet</textarea></form>'
+      expected = read_fixture('textarea_with_custom_size.html')
       expect(result).to eq expected
     end
   end
@@ -71,14 +70,16 @@ RSpec.describe HexletCode do
   describe 'submit button' do
     it 'default submit' do
       result = HexletCode.form_for user, &:submit
-      expect(result).to eq '<form action="#" method="post"><input type="submit" value="Save"></form>'
+      expected = read_fixture('default_submit.html')
+      expect(result).to eq expected
     end
 
     it 'submit with custom text' do
       result = HexletCode.form_for user do |f|
         f.submit 'Wow'
       end
-      expect(result).to eq '<form action="#" method="post"><input type="submit" value="Wow"></form>'
+      expected = read_fixture('submit_with_custom_text.html')
+      expect(result).to eq expected
     end
   end
 
@@ -87,10 +88,13 @@ RSpec.describe HexletCode do
       result = HexletCode.form_for user do |f|
         f.input :job
       end
-      expected = '<form action="#" method="post"><label for="job">Job</label>' \
-                 '<input name="job" type="text" value="hexlet"></form>'
+      expected = read_fixture('label_with_input.html')
       expect(result).to eq expected
     end
+  end
+
+  def read_fixture(name)
+    File.read(File.join(__dir__, 'fixtures', name)).strip
   end
 end
 # rubocop:enable Metrics/BlockLength

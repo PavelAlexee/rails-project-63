@@ -5,7 +5,7 @@ module HexletCode
   autoload :VERSION, 'hexlet_code/version'
   autoload :FormBuilder, 'hexlet_code/form_builder'
   autoload :FormRenderer, 'hexlet_code/form_renderer'
-  autoload(:Inputs, 'hexlet_code/input')
+  autoload :Inputs, 'hexlet_code/input'
 
   class Error < StandardError; end
 

@@ -15,16 +15,22 @@ module HexletCode
     end
 
     def self.render_input(input_data)
-      case input_data[:type]
-      when :string
-        Inputs::StringInput.render(input_data[:name], input_data[:value], **input_data[:options])
-      when :text
-        Inputs::TextInput.render(input_data[:name], input_data[:value], **input_data[:options])
-      end
+      input_type = input_data[:type]
+      klass_name = "HexletCode::Inputs::#{input_type.capitalize}Input"
+      klass = Object.const_get(klass_name)
+      klass.render(input_data[:name], input_data[:value], **input_data[:options])
     end
 
     def self.render_submit(submit_data)
       HexletCode::Tag.build('input', type: 'submit', value: submit_data[:value], **submit_data[:options])
+    end
+
+    private
+
+    def const_get(klass_name)
+      define_method(klass_name) do
+        klass_name
+      end
     end
   end
 end
